@@ -16,7 +16,7 @@ app.use(morgan("dev"));
 
 const PORT = Number(process.env.PORT) || 8000;
 
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/blogs", blogRoutes);

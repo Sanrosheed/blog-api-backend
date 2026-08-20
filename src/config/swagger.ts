@@ -8,7 +8,7 @@ const options: swaggerJsdoc.Options = {
       version: "1.0.0",
       description: "A minimal CRUD API for users and blogs",
     },
-    servers: [{ url: "http://localhost:3000" }],
+    servers: [{ url: "http://localhost:5000" }],
     components: {
       securitySchemes: {
         bearerAuth: {
