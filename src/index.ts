@@ -14,16 +14,32 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
-const port = 3000;
+const PORT = Number(process.env.PORT) || 8000;
 
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/blogs", blogRoutes);
-app.listen(port, () => {
-  console.log(`Server is running on port at http://localhost:${port}`);
-});
 
-connectDB().catch((err) => {
-  console.log(err);
-});
+// app.listen(PORT, () => {
+//   console.log(`Server is running on port ${PORT}`);
+// });
+
+// connectDB().catch((err) => {
+//   console.log(err);
+// });
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+};
+
+startServer();
